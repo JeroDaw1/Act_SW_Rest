@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %> - Detalles</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Detalles de <%= character.name %></h1>
+        <p>
+            <a href="/">Ir al Buscador</a> |
+            <a href="/starwars">Ver todos</a>
+        </p>
+    </header>
+
+    <main class="details-container">
+        <section class="character-info">
+
+            <%
+                const isExternal = character.photo.startsWith('http');
+                const imgSrc = isExternal ? character.photo : '/' + character.photo;
+            %>
+            <img src="<%= imgSrc %>" alt="<%= character.name %>" class="detail-photo">
+
+            <h2><%= character.name %></h2>
+            <p><strong>Altura (Height):</strong> <%= character.height %></p>
+            <p><strong>Masa (Mass):</strong> <%= character.mass %></p>
+
+            <div class="actions">
+                <a href="/starwars/<%= encodeURIComponent(character.name) %>/edit" class="btn btn-edit">EDITAR</a>
+
+                <form action="/starwars/<%= encodeURIComponent(character.name) %>?_method=DELETE" method="POST" style="display: inline;" onsubmit="return confirm('¿Estás seguro de que quieres eliminar a <%= character.name %>?');">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="btn btn-delete">ELIMINAR</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="homeworld-info">
+            <h3>Planeta de Origen (Homeworld)</h3>
+            <% if (homeworld && homeworld.error) { %>
+                <p class="error-message"><%= homeworld.error %></p>
+            <% } else if (homeworld) { %>
+                <p><strong>Nombre:</strong> <%= homeworld.name %></p>
+                <p><strong>Periodo de Rotación:</strong> <%= homeworld.rotation_period %> horas</p>
+                <p><strong>Periodo Orbital:</strong> <%= homeworld.orbital_period %> días</p>
+            <% } else { %>
+                <p>No hay URL de homeworld disponible para este personaje.</p>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>

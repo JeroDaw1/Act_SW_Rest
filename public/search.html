@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscador Star Wars</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Buscador de Personajes de Star Wars</h1>
+        <p>
+            <a href="/starwars">Ver todos los personajes</a> |
+            <a href="/starwars/new">Crear Nuevo Personaje</a>
+        </p>
+    </header>
+
+    <main>
+        <h2>Encuentra un Personaje</h2>
+        <form action="/starwars" method="GET">
+            <input type="text" name="q" placeholder="Ej: Luke Skywalker o Darth" required>
+            <button type="submit">Buscar</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>© Star Wars CRUD Node.js</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Editar Personaje: <%= character.name %></h1>
+        <p>
+            <a href="/starwars/<%= encodeURIComponent(character.name) %>">Volver a detalles</a> |
+            <a href="/starwars">Ver todos</a>
+        </p>
+    </header>
+
+    <main>
+        <form action="/starwars/<%= encodeURIComponent(character.name) %>?_method=PATCH" method="POST" class="edit-form">
+            <input type="hidden" name="_method" value="PATCH">
+
+            <label for="name">Nombre:</label>
+            <input type="text" id="name" name="name" value="<%= character.name %>" readonly>
+
+            <label for="height">Altura (Height):</label>
+            <input type="text" id="height" name="height" value="<%= character.height %>" required>
+
+            <label for="mass">Masa (Mass):</label>
+            <input type="text" id="mass" name="mass" value="<%= character.mass %>" required>
+
+            <button type="submit" class="btn btn-submit">Guardar Cambios</button>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1><%= title %></h1>
+        <p>
+            <a href="/">Ir al Buscador</a> |
+            <a href="/starwars/new">Crear Nuevo Personaje</a>
+        </p>
+    </header>
+
+    <main class="list-container">
+        <% if (characters.length > 0) { %>
+            <div class="character-grid">
+                <% characters.forEach(char => { %>
+                    <div class="character-card">
+                        <h2><%= char.name %></h2>
+                        <a href="/starwars/<%= encodeURIComponent(char.name) %>">
+                            <%
+                                const isExternal = char.photo.startsWith('http');
+                                const imgSrc = isExternal ? char.photo : '/' + char.photo;
+                            %>
+                            <img src="<%= imgSrc %>" alt="<%= char.name %>" style="width: 180px; height: auto; object-fit: contain;">
+                        </a>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <p>No hay personajes para mostrar o no se encontraron coincidencias.</p>
+            <a href="/starwars">Volver a listar todos</a>
+        <% } %>
+    </main>
+</body>
+</html>

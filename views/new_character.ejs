@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Crear Nuevo Personaje</h1>
+        <p>
+            <a href="/">Ir al Buscador</a> |
+            <a href="/starwars">Ver todos</a>
+        </p>
+    </header>
+
+    <main>
+        <form action="/starwars" method="POST" class="edit-form">
+
+            <label for="name">Nombre (*):</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="height">Altura (Height) (*):</label>
+            <input type="text" id="height" name="height" required>
+
+            <label for="mass">Masa (Mass) (*):</label>
+            <input type="text" id="mass" name="mass" required>
+
+            <label for="photo">URL de Imagen Remota (*):</label>
+            <input type="url" id="photo" name="photo" placeholder="https://ejemplo.com/imagen.jpg" required>
+
+            <label for="homeworld_url">URL de Planeta (Opcional - API Externa):</label>
+            <input type="url" id="homeworld_url" name="homeworld_url" placeholder="Ej: https://swapi.dev/api/planets/1/">
+
+            <button type="submit" class="btn btn-submit">Crear Personaje</button>
+        </form>
+    </main>
+</body>
+</html>
